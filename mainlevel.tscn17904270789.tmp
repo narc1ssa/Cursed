@@ -1,0 +1,230 @@
+[gd_scene format=3 uid="uid://buk0xim44i7ag"]
+
+[ext_resource type="Script" uid="uid://bhtnhjtej71no" path="res://camera_2d.gd" id="1_i7bfn"]
+[ext_resource type="PackedScene" uid="uid://ce0fd47inlq2d" path="res://Scenes/player/player.tscn" id="1_peoqb"]
+[ext_resource type="PackedScene" uid="uid://dj5gvxsdojxec" path="res://Scenes/enemies/basicenemy.tscn" id="2_enemy"]
+[ext_resource type="AudioStream" uid="uid://dxq1yf0eomhip" path="res://Music/roblox-sound-death1.mp3" id="2_ra3xo"]
+[ext_resource type="AudioStream" uid="uid://4tyy4ldcyj27" path="res://Music/damage.mp3" id="3_78u3x"]
+[ext_resource type="Script" uid="uid://c30w1nebtrpd7" path="res://wave_manager.gd" id="5_1rcco"]
+[ext_resource type="Texture2D" uid="uid://8ccikmh1cxny" path="res://Assets/враг1_1.png" id="5_q0o83"]
+[ext_resource type="PackedScene" uid="uid://bluv342mwb6nl" path="res://Scenes/enemies/fastenemy.tscn" id="6_1q7fo"]
+[ext_resource type="Texture2D" uid="uid://cfm0xfle6v34y" path="res://Assets/враг1_2.png" id="6_q1jyt"]
+[ext_resource type="Texture2D" uid="uid://3aqdpsq0lc8l" path="res://Assets/враг1_3.png" id="7_0bh4v"]
+[ext_resource type="Texture2D" uid="uid://b47h6ytbag5p3" path="res://Assets/враг1_4.png" id="8_i7bfn"]
+[ext_resource type="Texture2D" uid="uid://dcv6uf20nm2qt" path="res://Assets/враг1_5.png" id="9_cyud6"]
+[ext_resource type="Texture2D" uid="uid://k4l5bv8m6y32" path="res://Assets/враг1_6.png" id="10_5gl8o"]
+[ext_resource type="PackedScene" uid="uid://2cu0shjh3o3x" path="res://Scenes/enemies/boss.tscn" id="13_q1jyt"]
+[ext_resource type="Texture2D" uid="uid://bpggsd2w0y78l" path="res://Scenes/enemies/Max_a_сделай_прямоугольное.png" id="14_0bh4v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall1"]
+size = Vector2(176, 328)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall2"]
+size = Vector2(176, 328)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall3"]
+size = Vector2(176, 328)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall4"]
+size = Vector2(176, 328)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvp88"]
+size = Vector2(436.36365, 409.75348)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qppv5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_q0o83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_q1jyt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0bh4v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_i7bfn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_cyud6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5gl8o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qppv5"]
+size = Vector2(177, 166)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bvp88"]
+radius = 91.09336
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnbkw"]
+bg_color = Color(0.3700001, 0, 0.6, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fd27"]
+bg_color = Color(0, 0.023666643, 0.71, 1)
+
+[node name="Mainlevel" type="Node2D" unique_id=838609132]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=115989318]
+position = Vector2(576, 320)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+script = ExtResource("1_i7bfn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=157257741]
+visible = false
+offset_left = 111.0
+offset_top = 5.0
+offset_right = 287.0
+offset_bottom = 333.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1120168901]
+visible = false
+offset_left = 698.0
+offset_top = 401.0
+offset_right = 874.0
+offset_bottom = 729.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=320026063]
+visible = false
+offset_left = 819.0
+offset_top = -170.0
+offset_right = 995.0
+offset_bottom = 158.0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=1529431071]
+visible = false
+offset_left = 16.0
+offset_top = 508.0
+offset_right = 192.0
+offset_bottom = 836.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Walls" type="Node2D" parent="." unique_id=233668437]
+visible = false
+
+[node name="Wall1" type="StaticBody2D" parent="Walls" unique_id=55378469]
+position = Vector2(199, 169)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall1" unique_id=1847170680]
+shape = SubResource("RectangleShape2D_wall1")
+disabled = true
+
+[node name="Wall2" type="StaticBody2D" parent="Walls" unique_id=1740837885]
+position = Vector2(786, 565)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall2" unique_id=1257128730]
+shape = SubResource("RectangleShape2D_wall2")
+disabled = true
+
+[node name="Wall3" type="StaticBody2D" parent="Walls" unique_id=1405559606]
+position = Vector2(907, -6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall3" unique_id=938916516]
+shape = SubResource("RectangleShape2D_wall3")
+disabled = true
+
+[node name="Wall4" type="StaticBody2D" parent="Walls" unique_id=1914154860]
+position = Vector2(104, 672)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall4" unique_id=1544674195]
+shape = SubResource("RectangleShape2D_wall4")
+disabled = true
+
+[node name="player" parent="." unique_id=609189477 instance=ExtResource("1_peoqb")]
+position = Vector2(581, 317)
+
+[node name="dead" parent="player" index="3" unique_id=218442093]
+stream = ExtResource("2_ra3xo")
+
+[node name="hurt" parent="player" index="4" unique_id=1688805939]
+stream = ExtResource("3_78u3x")
+
+[node name="Basicenemy" parent="." unique_id=1359539590 instance=ExtResource("2_enemy")]
+position = Vector2(377, 78)
+
+[node name="CollisionShape2D" parent="Basicenemy" index="2" unique_id=1079220394]
+shape = SubResource("RectangleShape2D_bvp88")
+
+[node name="AnimatedSprite2D" parent="Basicenemy" index="3" unique_id=663930130]
+sprite_frames = SubResource("SpriteFrames_qppv5")
+frame = 0
+frame_progress = 0.0
+
+[node name="CollisionShape2D" parent="Basicenemy/HurtBox" parent_id_path=PackedInt32Array(1359539590, 1662577893) index="0" unique_id=1769732634]
+shape = SubResource("RectangleShape2D_qppv5")
+
+[node name="CollisionShape2D" parent="Basicenemy/detectarea" parent_id_path=PackedInt32Array(1359539590, 1442936152) index="0" unique_id=672565822]
+shape = SubResource("CircleShape2D_bvp88")
+
+[node name="HealthBar" parent="Basicenemy" index="8" unique_id=71627347]
+theme_override_styles/background = SubResource("StyleBoxFlat_hnbkw")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8fd27")
+metadata/_edit_use_anchors_ = true
+
+[node name="WaveManager" type="Node" parent="." unique_id=116830496]
+script = ExtResource("5_1rcco")
+enemy_scenes = Array[PackedScene]([ExtResource("2_enemy"), ExtResource("6_1q7fo")])
+boss_scene = ExtResource("13_q1jyt")
+boss_minions_count = 2
+base_enemy_count = 2
+enemies_increase_per_wave = 0
+rest_time_between_waves = 2.0
+boss_title = "МЕГА-Котейка"
+
+[node name="WaveTimer" type="Timer" parent="WaveManager" unique_id=599898109]
+
+[node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=902795037]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1679468449]
+
+[node name="WaveLabel" type="Label" parent="UI" unique_id=1840591969]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1253491511]
+layer = -1
+visible = false
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer" unique_id=1103819339]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -655.5
+offset_top = -497.0
+offset_right = 655.5
+offset_bottom = 497.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_0bh4v")
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=1182820821]
+z_index = -10
+position = Vector2(581, 334)
+scale = Vector2(2, 2)
+texture = ExtResource("14_0bh4v")
+
+[editable path="player"]
+[editable path="Basicenemy"]

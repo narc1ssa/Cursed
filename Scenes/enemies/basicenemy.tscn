@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://dj5gvxsdojxec"]
+
+[ext_resource type="Script" uid="uid://c4k8m2n7p1q5r" path="res://Scripts/basicenemy.gd" id="1_enemy"]
+[ext_resource type="PackedScene" uid="uid://cj70t4ykilw23" path="res://Scenes/projectile.tscn" id="2_d8ewj"]
+[ext_resource type="Texture2D" uid="uid://8ccikmh1cxny" path="res://Assets/враг1_1.png" id="3_grlcf"]
+[ext_resource type="Texture2D" uid="uid://cfm0xfle6v34y" path="res://Assets/враг1_2.png" id="4_xulvv"]
+[ext_resource type="Texture2D" uid="uid://3aqdpsq0lc8l" path="res://Assets/враг1_3.png" id="5_x8lg6"]
+[ext_resource type="Texture2D" uid="uid://b47h6ytbag5p3" path="res://Assets/враг1_4.png" id="6_jkmg2"]
+[ext_resource type="Texture2D" uid="uid://dcv6uf20nm2qt" path="res://Assets/враг1_5.png" id="7_jkrrn"]
+[ext_resource type="Texture2D" uid="uid://k4l5bv8m6y32" path="res://Assets/враг1_6.png" id="8_2667i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvp88"]
+size = Vector2(436.36365, 409.75348)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qppv5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_grlcf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xulvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_x8lg6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_jkmg2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jkrrn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2667i")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qppv5"]
+size = Vector2(177, 166)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bvp88"]
+radius = 91.09336
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnbkw"]
+bg_color = Color(0.3700001, 0, 0.6, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fd27"]
+bg_color = Color(0, 0.023666643, 0.71, 1)
+
+[node name="Basicenemy" type="CharacterBody2D" unique_id=375097860 groups=["enemy"]]
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_enemy")
+use_projectiles = true
+projectile_scene = ExtResource("2_d8ewj")
+
+[node name="hurt1" type="AudioStreamPlayer2D" parent="." unique_id=1439173203]
+
+[node name="hurt2" type="AudioStreamPlayer2D" parent="." unique_id=1391724206]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1079220394]
+position = Vector2(6.0000033, 9.999997)
+scale = Vector2(0.41249996, 0.38559777)
+shape = SubResource("RectangleShape2D_bvp88")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=663930130]
+position = Vector2(5, 8.687502)
+scale = Vector2(0.8, 0.752)
+sprite_frames = SubResource("SpriteFrames_qppv5")
+frame = 5
+frame_progress = 0.6548856
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1662577893]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1769732634]
+position = Vector2(9.5, 10)
+shape = SubResource("RectangleShape2D_qppv5")
+debug_color = Color(0.8698794, 0.058007397, 0.83439445, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=2043827236]
+autostart = true
+
+[node name="detectarea" type="Area2D" parent="." unique_id=1442936152]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detectarea" unique_id=672565822]
+position = Vector2(7, 7)
+scale = Vector2(5, 5)
+shape = SubResource("CircleShape2D_bvp88")
+
+[node name="HitFlashTimer" type="Timer" parent="." unique_id=397097888]
+wait_time = 0.15
+one_shot = true
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=71627347]
+offset_left = -76.0
+offset_top = -104.0
+offset_right = 86.0
+offset_bottom = -77.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hnbkw")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8fd27")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

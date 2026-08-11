@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://ce0fd47inlq2d"]
+
+[ext_resource type="Script" uid="uid://fq5u1eas1k3t" path="res://Scripts/new_script.gd" id="1_mxepk"]
+[ext_resource type="PackedScene" uid="uid://k0k82m4q1yo5" path="res://Scenes/projectile_hero.tscn" id="2_mxepk"]
+[ext_resource type="Texture2D" uid="uid://c22yogk75n7d6" path="res://dead.png" id="3_e41v5"]
+[ext_resource type="Texture2D" uid="uid://b7bp0vbru332b" path="res://main.png" id="3_mxepk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnbkw"]
+bg_color = Color(0.25929368, 0.25929374, 0.2592936, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fd27"]
+bg_color = Color(0, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e41v5"]
+atlas = ExtResource("3_mxepk")
+region = Rect2(0, 0, 177, 177)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bvp88"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_e41v5")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e41v5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnbkw"]
+size = Vector2(86, 89)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bvp88"]
+radius = 313.0016
+
+[node name="player" type="CharacterBody2D" unique_id=1527896082 groups=["player"]]
+scale = Vector2(0.5, 0.5)
+collision_mask = 3
+script = ExtResource("1_mxepk")
+attack_damage = 90
+max_health = 1000
+projectile_scene = ExtResource("2_mxepk")
+use_projectiles = true
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1863871111]
+offset_left = -52.0
+offset_top = -74.0
+offset_right = 55.0
+offset_bottom = -53.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hnbkw")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8fd27")
+show_percentage = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1958343117]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_bvp88")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=692303758]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_hnbkw")
+
+[node name="dead" type="AudioStreamPlayer2D" parent="." unique_id=218442093]
+
+[node name="hurt" type="AudioStreamPlayer2D" parent="." unique_id=1688805939]
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1088973269]
+wait_time = 0.5
+autostart = true
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1865204446]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=189664607]
+shape = SubResource("CircleShape2D_bvp88")
+
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bubmvl07728qd"]
+
+[ext_resource type="Script" uid="uid://bwumvvex8oprd" path="res://main_menu.gd" id="1_28flt"]
+
+[node name="MainMenu" type="Control" unique_id=310627878]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 598.0
+offset_top = 305.0
+offset_right = 598.0
+offset_bottom = 305.0
+script = ExtResource("1_28flt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=346269023]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -23.5
+offset_right = 4.0
+offset_bottom = 23.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1841845943]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Главное меню"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=650826338]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+text = "Играть"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=424736861]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+text = "Выход"
