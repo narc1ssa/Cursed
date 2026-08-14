@@ -24,11 +24,11 @@ extends CharacterBody2D
 
 # --- Текущая цель ---
 var current_target: Node2D = null
+var facing: int = 1   # 1 — смотрит вправо, -1 — влево
 
 # --- Здоровье ---
 var current_health: int = 0
 var _is_alive: bool = true
-
 
 func _ready() -> void:
 	add_to_group("player")
@@ -64,23 +64,33 @@ func _physics_process(delta: float) -> void:
 
 	velocity = input_dir.normalized() * speed
 	move_and_slide()
-	velocity = input_dir.normalized() * speed
-	move_and_slide()
 
-	# ← добавь: не выпускаем игрока за пределы арены
+	# Границы арены
 	global_position.x = clampf(global_position.x, min_bound.x, max_bound.x)
 	global_position.y = clampf(global_position.y, min_bound.y, max_bound.y)
 
-	# --- Поворот спрайта к цели ---
-	if current_target and is_instance_valid(current_target):
-		var direction = (current_target.global_position - global_position).normalized()
+	# --- Определяем, куда смотрит игрок ---
+	if input_dir.x != 0.0:
+		facing = -1 if input_dir.x < 0.0 else 1
+	elif current_target and is_instance_valid(current_target):
+		# Стоит на месте — разворачиваемся к цели
+		var to_target := current_target.global_position - global_position
+		if absf(to_target.x) > 1.0:
+			facing = -1 if to_target.x < 0.0 else 1
 
-		if direction.x < 0:
-			sprite.flip_h = true
-		else:
-			sprite.flip_h = false
+	# --- Выбираем анимацию ---
+	var anim_name: String
+	if input_dir != Vector2.ZERO:
+		anim_name = "walk_left" if facing < 0 else "walk_right"
+	else:
+		anim_name = "idle_left" if facing < 0 else "idle_right"
 
+	# Если анимации покоя нет — используем "default"
+	if not sprite.sprite_frames.has_animation(anim_name):
+		anim_name = "default"
 
+	if sprite.animation != anim_name:
+		sprite.play(anim_name)
 # --- Получение урона ---
 func take_damage(amount: int) -> void:
 	if not _is_alive:

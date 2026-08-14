@@ -39,7 +39,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qppv5"]
-size = Vector2(177, 166)
+size = Vector2(181.33334, 166.33334)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bvp88"]
 radius = 91.09336
@@ -86,7 +86,7 @@ frame_progress = 0.6548856
 [node name="HurtBox" type="Area2D" parent="." unique_id=1662577893]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1769732634]
-position = Vector2(9.5, 10)
+position = Vector2(7.333332, 10.166668)
 shape = SubResource("RectangleShape2D_qppv5")
 debug_color = Color(0.8698794, 0.058007397, 0.83439445, 0.41960785)
 

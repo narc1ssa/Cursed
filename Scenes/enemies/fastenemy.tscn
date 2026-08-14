@@ -42,7 +42,7 @@ animations = [{
 size = Vector2(177, 166)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bvp88"]
-radius = 91.09336
+radius = 40.639877
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnbkw"]
 bg_color = Color(0.3700001, 0, 0.6, 1)

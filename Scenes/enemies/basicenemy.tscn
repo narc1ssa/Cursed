@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://k4l5bv8m6y32" path="res://Assets/враг1_6.png" id="8_2667i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bvp88"]
-size = Vector2(436.36365, 409.75348)
+size = Vector2(494.54547, 477.1812)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qppv5"]
 animations = [{
@@ -42,7 +42,7 @@ animations = [{
 size = Vector2(177, 166)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bvp88"]
-radius = 91.09336
+radius = 48.369408
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnbkw"]
 bg_color = Color(0.3700001, 0, 0.6, 1)

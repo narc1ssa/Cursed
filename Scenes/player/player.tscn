@@ -3,17 +3,22 @@
 [ext_resource type="Script" uid="uid://fq5u1eas1k3t" path="res://Scripts/new_script.gd" id="1_mxepk"]
 [ext_resource type="PackedScene" uid="uid://k0k82m4q1yo5" path="res://Scenes/projectile_hero.tscn" id="2_mxepk"]
 [ext_resource type="Texture2D" uid="uid://c22yogk75n7d6" path="res://dead.png" id="3_e41v5"]
-[ext_resource type="Texture2D" uid="uid://b7bp0vbru332b" path="res://main.png" id="3_mxepk"]
+[ext_resource type="Texture2D" uid="uid://dccs3uu5nbgv5" path="res://hero/01_.png" id="4_ag54m"]
+[ext_resource type="Texture2D" uid="uid://c3jr4eo4otow4" path="res://hero/02_.png" id="5_g7b1g"]
+[ext_resource type="Texture2D" uid="uid://coni0lkljrjm" path="res://hero/03_.png" id="6_h0khc"]
+[ext_resource type="Texture2D" uid="uid://c4xpkf044ngrx" path="res://hero/04_.png" id="7_6vj4j"]
+[ext_resource type="Texture2D" uid="uid://bjqp6ivxqh86f" path="res://hero/05_.png" id="8_nyrd7"]
+[ext_resource type="Texture2D" uid="uid://sd14ehsmgf83" path="res://hero/01.png" id="9_ic3d6"]
+[ext_resource type="Texture2D" uid="uid://xivks7m7dhcl" path="res://hero/02.png" id="10_spm8d"]
+[ext_resource type="Texture2D" uid="uid://dwv47get2egr0" path="res://hero/03.png" id="11_dpkfr"]
+[ext_resource type="Texture2D" uid="uid://c77vhh48umvcg" path="res://hero/04.png" id="12_kysaj"]
+[ext_resource type="Texture2D" uid="uid://bc6kcm7j5l6sk" path="res://hero/05.png" id="13_egohg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnbkw"]
 bg_color = Color(0.25929368, 0.25929374, 0.2592936, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fd27"]
 bg_color = Color(0, 1, 0, 1)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e41v5"]
-atlas = ExtResource("3_mxepk")
-region = Rect2(0, 0, 177, 177)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bvp88"]
 animations = [{
@@ -27,10 +32,42 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_e41v5")
+"texture": ExtResource("4_ag54m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_g7b1g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_h0khc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6vj4j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_nyrd7")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ic3d6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_spm8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dpkfr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_kysaj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_egohg")
+}],
+"loop": 1,
+"name": &"walk_right",
 "speed": 5.0
 }]
 
@@ -38,10 +75,10 @@ animations = [{
 size = Vector2(86, 89)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bvp88"]
-radius = 313.0016
+radius = 850.0
 
 [node name="player" type="CharacterBody2D" unique_id=1527896082 groups=["player"]]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.3, 0.3)
 collision_mask = 3
 script = ExtResource("1_mxepk")
 attack_damage = 90
@@ -50,10 +87,10 @@ projectile_scene = ExtResource("2_mxepk")
 use_projectiles = true
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1863871111]
-offset_left = -52.0
-offset_top = -74.0
-offset_right = 55.0
-offset_bottom = -53.0
+offset_left = -139.99998
+offset_top = -210.0
+offset_right = 129.99998
+offset_bottom = -150.0
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_hnbkw")
 theme_override_styles/fill = SubResource("StyleBoxFlat_8fd27")
@@ -62,6 +99,9 @@ show_percentage = false
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1958343117]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_bvp88")
+animation = &"walk_right"
+frame = 3
+frame_progress = 0.95221615
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=692303758]
 position = Vector2(0, -1.5)
